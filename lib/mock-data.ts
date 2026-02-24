@@ -1,0 +1,332 @@
+import type { Expert, ChatMessage, Source, ChatHistory, SuggestedQuestion } from "./types"
+
+export const MOCK_EXPERTS: Expert[] = [
+  {
+    id: "1",
+    name: "Raoul Pal",
+    handle: "raoulpal",
+    title: "Macro Strategist & CEO of Real Vision",
+    bio: "Former Goldman Sachs hedge fund manager. Expert in global macro, crypto, and financial markets.",
+    avatar: "/raoul-pal-macro.jpg",
+    verified: true,
+    available: true,
+    contentCount: 247,
+    category: "Macro & Markets",
+  },
+  {
+    id: "2",
+    name: "Cathie Wood",
+    handle: "cathiewood",
+    title: "CEO & CIO of ARK Invest",
+    bio: "Innovation investor focused on disruptive technologies and transformative companies.",
+    avatar: "/cathie-wood-ark.jpg",
+    verified: true,
+    available: true,
+    contentCount: 189,
+    category: "Innovation & Tech",
+  },
+  {
+    id: "3",
+    name: "Michael Saylor",
+    handle: "saylor",
+    title: "Executive Chairman of MicroStrategy",
+    bio: "Bitcoin advocate and corporate treasury strategist. Leading voice on Bitcoin adoption.",
+    avatar: "/michael-saylor.jpg",
+    verified: true,
+    available: false,
+    contentCount: 312,
+    category: "Bitcoin & Crypto",
+  },
+  {
+    id: "4",
+    name: "Lyn Alden",
+    handle: "lynalden",
+    title: "Founder of Lyn Alden Investment Strategy",
+    bio: "Investment strategist covering macro, value investing, and technology trends.",
+    avatar: "/lyn-alden.jpg",
+    verified: true,
+    available: true,
+    contentCount: 156,
+    category: "Macro & Markets",
+  },
+]
+
+export const MOCK_SOURCES: Source[] = [
+  {
+    id: "s1",
+    citationNumber: 1,
+    citationNumbers: [1, 4],
+    citations: [
+      {
+        citationNumber: 1,
+        speaker: "Raoul Pal",
+        quote: "The global liquidity cycle is showing signs of expansion, which historically has been a strong leading indicator for risk assets across all major markets.",
+        timestamp: "12:34",
+        timestampSeconds: 754,
+      },
+      {
+        citationNumber: 4,
+        speaker: "Michael Howell",
+        quote: "What we're seeing is a convergence of liquidity factors that typically precede significant moves in both traditional and digital asset markets.",
+        timestamp: "28:15",
+        timestampSeconds: 1695,
+      },
+    ],
+    title: "The Everything Code - Macro Market Outlook 2024",
+    expert: MOCK_EXPERTS[0],
+    thumbnail: "/raoul-pal-macro.jpg",
+    duration: "45:23",
+    timestamp: "12:34",
+    date: "2024-01-15",
+    type: "video",
+    url: "https://youtube.com/watch?v=example1",
+    channelName: "Real Vision",
+    speakers: ["Raoul Pal", "Michael Howell"],
+    categories: ["Macro"],
+    keywords: ["Global Liquidity", "Market Cycles", "Risk Assets"],
+    readTime: 8,
+  },
+  {
+    id: "s2",
+    citationNumber: 2,
+    citationNumbers: [2, 3],
+    citations: [
+      {
+        citationNumber: 2,
+        speaker: "Raoul Pal",
+        quote: "Central banks, particularly the Fed, are likely nearing the end of their tightening cycles. This is a pivotal moment for portfolio positioning.",
+        timestamp: "08:45",
+        timestampSeconds: 525,
+      },
+      {
+        citationNumber: 3,
+        speaker: "Raoul Pal",
+        quote: "Stay diversified across uncorrelated asset classes. The key is to balance exposure to risk-on and risk-off assets in this environment.",
+        timestamp: "18:22",
+        timestampSeconds: 1102,
+      },
+    ],
+    title: "Understanding Inflation and Portfolio Strategy",
+    expert: MOCK_EXPERTS[0],
+    thumbnail: "/portfolio-inflation.jpg",
+    duration: "38:12",
+    timestamp: "08:45",
+    date: "2024-01-10",
+    type: "video",
+    url: "https://youtube.com/watch?v=example2",
+    channelName: "Real Vision",
+    speakers: ["Raoul Pal"],
+    categories: ["Macro"],
+    keywords: ["Inflation", "Portfolio Strategy", "Fed Policy"],
+    readTime: 6,
+  },
+  {
+    id: "s3",
+    citationNumber: 3,
+    title: "Innovation Trends in AI and Technology",
+    expert: MOCK_EXPERTS[1],
+    thumbnail: "/cathie-wood-ark.jpg",
+    duration: "52:18",
+    timestamp: "23:10",
+    date: "2024-01-12",
+    type: "video",
+    url: "https://youtube.com/watch?v=example3",
+    channelName: "ARK Invest",
+    speakers: ["Cathie Wood", "Brett Winton"],
+    categories: ["AI"],
+    keywords: ["Artificial Intelligence", "Disruptive Innovation", "Tech Stocks"],
+    readTime: 9,
+  },
+  {
+    id: "s4",
+    citationNumber: 4,
+    title: "Macro Economy Analysis Q1 2024",
+    expert: MOCK_EXPERTS[0],
+    thumbnail: "/macro-economy.jpg",
+    duration: "41:30",
+    timestamp: "15:22",
+    date: "2024-01-08",
+    type: "video",
+    url: "https://youtube.com/watch?v=example4",
+    channelName: "Bloomberg",
+    speakers: ["Raoul Pal", "Lyn Alden"],
+    categories: ["Macro"],
+    keywords: ["Economy", "Q1 Analysis", "Market Outlook"],
+    readTime: 7,
+  },
+  {
+    id: "s5",
+    citationNumber: 5,
+    title: "AGI: The Future of Artificial Intelligence",
+    expert: MOCK_EXPERTS[1],
+    thumbnail: "/cathie-wood-ark.jpg",
+    duration: "1:02:45",
+    timestamp: "45:00",
+    date: "2024-02-01",
+    type: "video",
+    url: "https://youtube.com/watch?v=example5",
+    channelName: "Axios",
+    speakers: ["Demis Hassabis", "Mike Allen"],
+    categories: ["AI"],
+    keywords: ["AGI", "AI Safety", "Scientific Method"],
+    readTime: 12,
+  },
+]
+
+export const MOCK_CHAT_MESSAGES: ChatMessage[] = [
+  {
+    id: "m1",
+    role: "user",
+    content: "@raoulpal What are your thoughts on the current macro environment and inflation outlook for 2024?",
+    timestamp: new Date(Date.now() - 5 * 60 * 1000),
+  },
+  {
+    id: "m2",
+    role: "assistant",
+    content: `Based on my analysis of current macro conditions, I believe we're entering a fascinating period where several key factors are converging[1].
+
+The global liquidity cycle is showing signs of expansion, which historically has been a strong leading indicator for risk assets. Central banks, particularly the Fed, are likely nearing the end of their tightening cycles[2].
+
+Regarding inflation, I expect a continued disinflationary trend through 2024, though not a return to the pre-2020 regime. The structural changes in global supply chains and energy markets mean we're likely settling into a new equilibrium around 2-3% inflation[4].
+
+For portfolio positioning, I recommend:
+- Maintaining exposure to digital assets as macro liquidity improves
+- Consider longer-duration assets as rates peak
+- Stay diversified across uncorrelated asset classes[3]
+
+The key risk to watch is any renewed energy price shock or unexpected geopolitical developments that could reignite inflation pressures.`,
+    timestamp: new Date(Date.now() - 4 * 60 * 1000),
+    sourceCount: {
+      videoCount: 4,
+      expertCount: 2,
+      timeframe: "Last 30 days",
+    },
+    sources: MOCK_SOURCES.map((source) => ({
+      id: source.id,
+      citationNumber: source.citationNumber,
+      videoTitle: source.title,
+      channelName: source.channelName || source.expert.name,
+      publishDate: source.date,
+      timestamp: source.timestamp,
+      timestampSeconds:
+        Number.parseInt(source.timestamp.split(":")[0]) * 60 + Number.parseInt(source.timestamp.split(":")[1]),
+      thumbnailUrl: source.thumbnail,
+      youtubeUrl: source.url,
+      viewCount: Math.floor(Math.random() * 200000) + 50000,
+      videoId: source.url.split("v=")[1] || "example",
+      date: source.date,
+      expertName: source.expert.name,
+      expertCredentials: source.expert.title,
+      expertAvatar: source.expert.avatar,
+      quote: source.citations?.[0]?.quote || "This shows the excerpt or quote taken from the source video transcript.",
+    })),
+  },
+]
+
+export const MOCK_CHAT_HISTORY: ChatHistory[] = [
+  {
+    id: "c1",
+    title: "Macro environment and inflation outlook for 2024",
+    preview: "What are your thoughts on the current macro environment...",
+    timestamp: new Date(Date.now() - 5 * 60 * 1000),
+    expert: MOCK_EXPERTS[0],
+    category: "Macro & Markets",
+    messageCount: 5,
+    hasFollowUp: true,
+  },
+  {
+    id: "c2",
+    title: "Bitcoin adoption strategies for corporations",
+    preview: "How should companies think about adding Bitcoin to treasury...",
+    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),
+    expert: MOCK_EXPERTS[2],
+    category: "Bitcoin & Crypto",
+    messageCount: 3,
+    hasFollowUp: false,
+  },
+  {
+    id: "c3",
+    title: "Innovation trends in artificial intelligence",
+    preview: "What are the most promising AI innovations to watch...",
+    timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000),
+    expert: MOCK_EXPERTS[1],
+    category: "Innovation & Tech",
+    messageCount: 7,
+    hasFollowUp: true,
+  },
+  {
+    id: "c4",
+    title: "Investment strategy for tech stocks",
+    preview: "How do you approach valuation in the current market...",
+    timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+    expert: MOCK_EXPERTS[3],
+    category: "Macro & Markets",
+    messageCount: 4,
+    hasFollowUp: false,
+  },
+  {
+    id: "c5",
+    title: "Energy transition and portfolio implications",
+    preview: "What sectors benefit most from renewable energy growth...",
+    timestamp: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+    expert: MOCK_EXPERTS[0],
+    category: "Macro & Markets",
+    messageCount: 6,
+    hasFollowUp: true,
+  },
+  {
+    id: "c6",
+    title: "AGI: The Future of Artificial Intelligence",
+    preview: "When will AGI become reality?",
+    timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000),
+    expert: MOCK_EXPERTS[1], // Updated to use Cathie Wood
+    category: "Innovation & Tech",
+    messageCount: 2,
+    hasFollowUp: true,
+  },
+]
+
+export const MOCK_SUGGESTED_QUESTIONS: SuggestedQuestion[] = [
+  {
+    id: "1",
+    question: "@RaoulPal What's your outlook on Bitcoin for the next 12 months?",
+    category: "Bitcoin & Crypto",
+  },
+  {
+    id: "2",
+    question: "@Mag7CEOs When will AGI become reality?",
+    category: "Innovation & Tech",
+  },
+  {
+    id: "3",
+    question: "What are the biggest risks facing global markets right now?",
+    category: "Macro & Markets",
+  },
+  {
+    id: "4",
+    question: "Which innovation trends are most underappreciated?",
+    category: "Innovation & Tech",
+  },
+  {
+    id: "5",
+    question: "How should I diversify my portfolio during this cycle?",
+    category: "Macro & Markets",
+  },
+]
+
+export const MOCK_CATEGORIES = [
+  "All Categories",
+  "Macro & Markets",
+  "Bitcoin & Crypto",
+  "Innovation & Tech",
+  "Real Estate",
+  "Energy & Commodities",
+]
+
+export const MOCK_FOLLOWUP_QUESTIONS = [
+  "How will personal AI agents function as human amplifiers?",
+  "What role does innovation play in macroeconomic recovery?",
+  "Why do you describe the current period as a cognitive industrial revolution?",
+  "How will AI agents impact human productivity specifically?",
+  "What defines the concept of exponential growth in the AI era?",
+]
